@@ -39,6 +39,7 @@ const server=http.createServer(async(req,res)=>{
       return json(res,200,{mesh:JSON.parse(mesh),sourceBinary:binary.toString('base64'),texture:'data:image/png;base64,'+png.toString('base64')});
     }catch(e){return json(res,500,{error:'Sample model is unavailable: '+String(e.message||e)})}
   }
+  if(req.method==='GET'&&req.url==='/'){res.writeHead(302,{Location:'/preview/index.html'});return res.end()}
   if(req.method==='GET'&&!req.url?.startsWith('/api/')){
     const requested=req.url==='/'?'index.html':decodeURIComponent(req.url.slice(1).split('?')[0]);
     const file=path.resolve(dist,requested);
