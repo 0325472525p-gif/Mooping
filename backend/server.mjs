@@ -41,7 +41,7 @@ const server=http.createServer(async(req,res)=>{
   }
   if(req.method==='GET'&&req.url==='/'){res.writeHead(302,{Location:'/preview/index.html'});return res.end()}
   if(req.method==='GET'&&!req.url?.startsWith('/api/')){
-    const requested=req.url==='/'?'index.html':decodeURIComponent(req.url.slice(1).split('?')[0]);
+    const requested=req.url?.split('?')[0]==='/studio'?'index.html':decodeURIComponent(req.url.slice(1).split('?')[0]);
     const file=path.resolve(dist,requested);
     if(!file.startsWith(dist+path.sep)&&file!==path.join(dist,'index.html'))return json(res,403,{error:'Invalid path'});
     try{const body=await fs.readFile(file);res.writeHead(200,{'Content-Type':staticTypes[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});return res.end(body)}catch{return json(res,404,{error:'App not built. Run setup.bat.'})}
