@@ -31,7 +31,7 @@ RUN PYTHON_BIN="$(find /opt/blender/5.2/python/bin -maxdepth 1 -name 'python3*' 
     test -n "$PYTHON_BIN" && "$PYTHON_BIN" -m ensurepip --upgrade && \
     "$PYTHON_BIN" -m pip install --no-cache-dir --target /app/work/python-packages \
     --extra-index-url https://static.cfx.re/whl/ \
-    szio==1.4.0 pymateria==0.2.1 Pillow==12.0.0
+    szio==1.4.0 Pillow==12.0.0
 
 ENV NODE_ENV=production
 CMD ["node", "backend/server.mjs"]
