@@ -1,0 +1,5 @@
+import type {Mesh,Part} from './mesh';
+export type StudioHandoff={mesh:Mesh;parts:Part[];texture:string|null};
+const database=()=>new Promise<IDBDatabase>((resolve,reject)=>{const request=indexedDB.open('mooping-studio-handoff',1);request.onupgradeneeded=()=>request.result.createObjectStore('projects');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});
+export async function saveStudioHandoff(project:StudioHandoff){const db=await database();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put(project,'latest');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}finally{db.close()}}
+export async function loadStudioHandoff():Promise<StudioHandoff|null>{const db=await database();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('projects','readonly');const request=tx.objectStore('projects').get('latest');request.onsuccess=()=>resolve(request.result??null);request.onerror=()=>reject(request.error)})}finally{db.close()}}
