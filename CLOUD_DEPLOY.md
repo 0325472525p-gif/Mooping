@@ -1,0 +1,1 @@
+MOOPING Asset Studio cloud deployment source. The repository excludes personal model files. Dockerfile builds the web UI and Blender conversion service.
